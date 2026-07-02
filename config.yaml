@@ -1,0 +1,18 @@
+# Load-test plan shared by loadgen, monitor, and report.
+#
+# rps_values is a LIST. Two usage patterns, both handled identically:
+#   1. Put ONE value, run, inspect results, then bump it and re-run.
+#   2. List SEVERAL values to run unattended — the runner loops over them.
+#
+# For every rps value, loadgen runs one test against nginx AND one against
+# Apache, so results land in results/<server>_<rps>/.
+
+target_nginx: "http://localhost:80"
+target_apache: "http://localhost:8080"
+
+duration: "300s"
+
+rps_values:
+  - 10000
+
+output_dir: "results"
